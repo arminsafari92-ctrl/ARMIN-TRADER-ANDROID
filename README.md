@@ -1,26 +1,30 @@
-# ARMIN TRADER — Android
+# ARMIN TRADER Android
 
-نسخه پایه قابل ساخت برای تحلیل بازار، بدون اتصال بروکر و بدون اجرای معامله.
+Independent Android market-charting app built with Kotlin, Jetpack Compose and Canvas. It is not TradingView and does not contain TradingView proprietary source code.
 
-## امکانات پیاده‌سازی‌شده
-- رابط فارسی و پوسته تیره/روشن
-- دریافت کندل‌های واقعی بازار رمزارز از API عمومی Binance (بدون API key)
-- دریافت قیمت لحظه‌ای فلزات از Gold-API؛ توجه: این endpoint قیمت است نه تاریخچه OHLC
-- نمودار کندلی با زوم و جابه‌جایی لمسی
-- تایم‌فریم‌های 1m تا 1w برای بازار رمزارز
-- محاسبه EMA 20/50، SMA 20، RSI 14 و MACD
-- واچ‌لیست محلی و ذخیره کلید اختیاری Gold API
-- GitHub Actions برای ساخت APK
+## Implemented
+- Dark default palette (black / green / red) and light/dark toggle.
+- Market selector and searchable built-in symbols: BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT, XAUUSD and XAGUSD.
+- Timeframes: 1m, 5m, 15m, 30m, 1h, 4h, 1d, 1w and 1M.
+- OHLC candlesticks, price scale, time labels, volume histogram, crosshair and selected-candle OHLC readout.
+- Pinch zoom, horizontal pan and older-candle paging for Binance crypto markets.
+- Overlays: EMA 20, EMA 50, SMA 20 and Bollinger Bands.
+- Lower indicator panel: RSI 14 or MACD (12,26,9) histogram / signal line.
+- Indicator calculations: RSI, MACD, EMA, SMA, Stochastic %K, ATR and Bollinger Bands.
+- Drawing tools: horizontal level, vertical marker, trend line, rectangle, parallel channel and Fibonacci retracement. Drawings are stored locally per symbol and timeframe.
+- Watchlist add/remove, manual refresh and automatic refresh every 30 seconds while the app is open.
+- Twelve Data API-key setting for historical XAU/USD and XAG/USD candles.
 
-## محدودیت مهم داده طلا
-در این نسخه، Gold-API عمومی بدون کلید برای قیمت لحظه‌ای استفاده می‌شود. این منبع به تنهایی کندل تاریخی/تایم‌فریم‌های متعدد ارائه نمی‌کند؛ بنابراین برنامه برای XAU فقط یک نقل‌قول قیمت را نمایش می‌دهد و تاریخچه ساختگی نمی‌سازد. برای کندل تاریخی طلا باید کلید و سرویس مناسب با دسترسی OHLC اضافه شود. پلن رایگان Gold-API برای history/OHLC محدودیت درخواست دارد. رمزارزها از کندل‌های واقعی Binance دریافت می‌شوند.
+## Data sources and limitations
+- Crypto OHLC: Binance public market-data endpoint. Older candles can be requested in pages while the chart is open.
+- Metals: Twelve Data time-series endpoint when an API key is configured. The key is stored in local app preferences. Without it, Gold API supplies a spot quote only; a single quote is not a historical candle series and is not fabricated into chart history.
+- The app does not place trades, connect to a broker, or guarantee trading signals. Analysis values are technical calculations, not financial advice.
+- Data availability, rate limits and supported intervals depend on the provider and account tier.
+- Drawing objects are locally persisted, but are not yet editable, draggable, individually deletable, or cloud-synced.
+- Price alerts/background notifications, MACD as a separately resizable pane, full symbol catalogue, and deep historical paging for metals are not implemented yet.
+- This is an independent chart, not a complete TradingView clone. Advanced order-flow, replay, synchronized multi-chart layouts and TradingView's full drawing/indicator catalogue are outside this build.
 
-## ساخت APK
-1. مخزن GitHub جدید با نام `ARMIN-TRADER-ANDROID` بساز.
-2. فایل‌های ZIP را در ریشه مخزن Extract و Push کن.
-3. از تب Actions، workflow با نام **Build ARMIN TRADER APK** را اجرا کن.
-4. از نتیجه سبز، بخش Artifacts، فایل `ARMIN-TRADER-debug` را دانلود کن.
-5. APK داخل ZIP را روی گوشی نصب کن.
+## Build APK
+Open the repository in GitHub and run **Actions → Build ARMIN TRADER APK → Run workflow** (or push to `main`). The workflow uses JDK 17 and Gradle 8.13 and uploads `ARMIN-TRADER-debug` as a workflow artifact. Download `app-debug.apk` from the successful run's Artifacts section.
 
-## توسعه بعدی
-این نسخه یک پایه کاربردی و قابل build است، نه کپی کامل TradingView. ابزارهای ترسیمی پیشرفته، چندپنجره‌ای، هشدارها، تقویم اقتصادی، همگام‌سازی ابری، اندیکاتورهای تکمیلی و تاریخچه XAU باید در فازهای بعدی اضافه و تست شوند.
+The source archive itself is not an APK. A successful GitHub Actions build is required before installing it on Android.
